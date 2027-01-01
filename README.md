@@ -2,11 +2,20 @@
 
 《ALL PASSENGERS BUCKLE UP Demo》的非官方 Windows 存档工具。联机结算后，房主可以直接在机场保存，好友无需退房。队员也可以在自己的电脑上保存一份进度，下次自己开房接着玩。
 
-**[下载最新版 v2.3.0](https://github.com/yujun-1225/APBU-Save/releases/download/v2.3.0/APBU-Save-v2.3.0-win-x64.zip)** · [发布说明](https://github.com/yujun-1225/APBU-Save/releases/tag/v2.3.0) · [全部版本](https://github.com/yujun-1225/APBU-Save/releases) · [更新日志](CHANGELOG.md) · [校验值](SHA256SUMS.txt)
+**[下载最新版 v2.4.0](https://github.com/yujun-1225/APBU-Save/releases/download/v2.4.0/APBU-Save-v2.4.0-win-x64.zip)** · [发布说明](https://github.com/yujun-1225/APBU-Save/releases/tag/v2.4.0) · [全部版本](https://github.com/yujun-1225/APBU-Save/releases) · [更新日志](CHANGELOG.md) · [校验值](SHA256SUMS.txt)
 
-**已适配 12 月 31 日的 Steam Demo 更新（Build `27809580`），兼容上一版 `27472029`。** 旧版 `.tjs` 存档可直接读取。升级时先退出旧工具，只替换「胡闹航班存档.exe」，保留 `Saves`、`APBU.settings.ini` 和自定义存档目录。
+**建议使用 Steam Demo Build `27809580`。旧版 `.tjs` 可直接续玩。** 先退出旧工具，用解压后的「胡闹航班存档.exe」替换原程序，保留 `Saves`、`APBU.settings.ini` 和自定义存档目录。
 
-需要 Windows x64 和 .NET Framework 4.8。请下载 `APBU-Save-v2.3.0-win-x64.zip`，完整解压后运行。GitHub 自动生成的 Source code 压缩包里没有可执行程序。
+需要 Windows x64 和 .NET Framework 4.8。请下载 `APBU-Save-v2.4.0-win-x64.zip`，完整解压后运行。GitHub 自动生成的 Source code 压缩包里没有可执行程序。
+
+## v2.4.0 更新亮点
+
+- **修复读档后救援绳失效。** 读档时同步恢复商店记录和实际可用数量。存了 2 根就恢复 2 根，用完保存为 0。首页天数旁显示本局可用数量。
+- **旧房间可以直接修复。** 商店显示有绳、实际可用为 0 时，房主回到机场航班表，选航班前点「修复救援绳」。修复以本局商店记录为准。若仍有可用库存，工具不会自动补满。
+- **左上角新增「网络延迟」。** 打开后约每秒刷新一次队员到房主的延迟。低于 100 ms 显示绿色三格，100～200 ms 显示黄色两格，超过 200 ms 显示红色一格。灰色信号表示房主端或暂无有效数据。
+- **出口图标位于信号格和延迟数值之间。** 灰色地球表示地区未知。游戏未提供可确认的队友出口国家。只有手动确认「检测本机出口」后，工具才会向 ipapi.co 和 ifconfig.co 查询自己的网页出口，两站会看到本机公网 IP。结果一致时仅在自己一行显示国旗。网页出口可能与游戏加速节点不同。
+
+游戏旧构建 `27472029` 仍可保存进度。查看机组网络、修复救援绳或载入含 1～3 根救援绳的存档，需要先在 Steam 更新游戏。
 
 ## 界面预览
 
@@ -28,6 +37,7 @@
 
 | 版本 | 重点功能 | 下载 |
 | --- | --- | --- |
+| [v2.4.0](https://github.com/yujun-1225/APBU-Save/releases/tag/v2.4.0) | 救援绳恢复与修复、机组延迟、本机出口检测 | [Windows x64](https://github.com/yujun-1225/APBU-Save/releases/download/v2.4.0/APBU-Save-v2.4.0-win-x64.zip) |
 | [v2.3.0](https://github.com/yujun-1225/APBU-Save/releases/tag/v2.3.0) | 适配 27809580、旧档续玩、连接帮助 | [Windows x64](https://github.com/yujun-1225/APBU-Save/releases/download/v2.3.0/APBU-Save-v2.3.0-win-x64.zip) |
 | [v2.2.0](https://github.com/yujun-1225/APBU-Save/releases/tag/v2.2.0) | 进度分享图、装备筛选、配额估算、后台保存 | [Windows x64](https://github.com/yujun-1225/APBU-Save/releases/download/v2.2.0/APBU-Save-v2.2.0-win-x64.zip) |
 | [v2.1.0](https://github.com/yujun-1225/APBU-Save/releases/tag/v2.1.0) | 好友存档、途中存档、结算补存、独立副本 | [Windows x64](https://github.com/yujun-1225/APBU-Save/releases/download/v2.1.0/APBU-Save-v2.1.0-win-x64.zip) |
@@ -41,8 +51,8 @@
 
 ## 使用边界
 
-请在私人好友房使用。工具保存时读取本机游戏数据，读档时会写入本机游戏进程并核对结果，不修改游戏安装文件。游戏更新后若提示版本不兼容，请保留存档并等待适配。
+请在私人好友房使用。工具保存和查看延迟时只读取本机游戏数据，读档或修复库存时会写入本机游戏进程并核对结果，不修改游戏安装文件。游戏更新后若提示版本不兼容，请保留存档并等待适配。
 
-在新版本仅有房主的联机机场，已实测读取旧档、中途打开工具自动保存、手动保存和去重。旧版双人房曾验证装备记录与救援绳同步。新版多人同步、队员保存、途中档和结算补存仍待多人实测。完整步骤见压缩包中的《使用说明和换房主.txt》。
+在 Build `27809580` 的单人联机房间实测读取旧档，坠落后成功被拉回，救援绳从 3 根扣到 2 根，随后可在商店补买到 3 根。多人延迟和出口图标本次仅做离线模拟。完整步骤见压缩包中的《使用说明和换房主.txt》。
 
 本工具由玩家制作，与游戏开发商及 Steam 无隶属关系。部分进度字段、文件格式和存档管理实现参考 [0110wabisabi 的 APBU-FlightLog](https://github.com/0110wabisabi/APBU-FlightLog)。
